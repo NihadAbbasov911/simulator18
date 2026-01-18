@@ -1,0 +1,27 @@
+﻿@using TicketTour.Areas.Admin.ViewModels.Worker
+@model CreateWorkerVM
+
+<form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="form-control" placeholder="Enter Name">
+        <span asp-validation-for="Name"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DesignationId">Name</label>
+        <select class="form-control"
+                asp-for="DesignationId"
+                asp-items="@(new SelectList(Model.Designations, "Id", "Name"))">
+            <option value="">Select Designation</option>
+        </select>
+        <span asp-validation-for="DesignationId"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ImageFile">Image</label>
+        <input asp-for="ImageFile" class="form-control">
+        <span asp-validation-for="ImageFile"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" asp-action="Create">Submit</button>
+    <button class="btn btn-secondary" asp-action="Index">Cancel</button>
+</form>
